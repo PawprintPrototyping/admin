@@ -2,15 +2,20 @@ name: Sync github repo with Forgejo
 
 on:
   workflow_dispatch:
-  # Disroot.org is on fire as of 2026-10-26.  Disabling sync for now.
-  #push:
-  #  branches:
-  #    - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   sync:
     name: Sync git repo
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Checkout main
         uses: actions/checkout@v2
